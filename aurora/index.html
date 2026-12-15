@@ -239,6 +239,8 @@ p{max-width:30em;margin:0 auto}
 
 .family{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px;position:relative}
 .family::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:linear-gradient(to bottom,transparent,var(--gold) 18%,var(--gold) 82%,transparent);opacity:.7}
+.family .fam-ico{width:62px;margin:0 auto 10px}
+.family::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--rust);transform:rotate(45deg);box-shadow:0 0 0 3px #efe3bf,0 0 0 4px var(--gold)}
 .family h3{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
 .family h3::before,.family h3::after{content:"";width:18px;height:1px;background:var(--gold)}
 .family .names{display:flex;flex-direction:column;align-items:center;margin-top:0;line-height:1}
@@ -450,6 +452,15 @@ body:not(.playing) .mini i{display:none}body:not(.playing) .mini svg{display:blo
 .ps .cols{display:grid;grid-template-columns:1fr 1fr;width:100%}
 .ps .cols>div{padding:0 10px}.ps .cols>div+div{border-left:1px solid rgba(122,36,20,.2)}
 .ps .tx{font-size:11px;line-height:1.35;margin-top:2px}
+.ps .fh{display:flex;align-items:center;justify-content:center;gap:6px}.ps .fh h5{margin-top:1px}
+.ps .pi.xs{width:.22in;height:.22in}
+.ps .fp{margin-top:4px}
+.ps .fp p{line-height:1}
+.ps .fp em{display:block;font-style:italic;font-weight:600;font-size:13.5px;line-height:1.05;color:#22140a}
+.ps .fp span{display:block;font-family:var(--caps);font-weight:700;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#5e4127;margin-top:2px}
+.ps .fp b{display:block;font-style:italic;font-weight:500;font-size:11px;line-height:1;color:#a57d36;margin:1px 0 1px}
+.ps .cols.fam{position:relative}
+.ps .cols.fam::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#7a2414;transform:rotate(45deg);box-shadow:0 0 0 2px #efe1c0,0 0 0 2.8px #a57d36}
 .ps .sw{display:flex;justify-content:center;gap:5px;margin-top:5px}
 .ps .sw i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 .8px #8a6a44}
 .ps .mp,.ps .lk{font-family:var(--caps);font-weight:600;font-size:7.5px;letter-spacing:.08em;color:#7a5420;margin-top:6px;word-break:break-all}
@@ -471,7 +482,7 @@ body:not(.playing) .mini i{display:none}body:not(.playing) .mini svg{display:blo
 .ps .disc b{font-family:var(--caps);font-style:normal;font-weight:700;font-size:7.6px;letter-spacing:.14em;color:#7a2414;text-transform:uppercase}
 #printSheet.two{width:11in}
 
-@media (max-width:420px){.family{grid-template-columns:1fr;gap:0}.family::before{display:none}.family>div+div{position:relative;margin-top:24px;padding-top:28px}.family>div+div::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;margin-left:-32px;background:var(--gold);opacity:.8}}
+@media (max-width:420px){.family{grid-template-columns:1fr;gap:0}.family::before,.family::after{display:none}.family>div+div{position:relative;margin-top:24px;padding-top:28px}.family>div+div::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;margin-left:-32px;background:var(--gold);opacity:.8}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -610,8 +621,8 @@ body:not(.playing) .mini i{display:none}body:not(.playing) .mini svg{display:blo
       <svg class="flourish" data-fl="moon"></svg>
       <p class="eyebrow">Con todo mi cariño, en compañía de</p>
       <div class="family">
-        <div><h3>Mis Padres</h3><p class="names" id="padres"></p></div>
-        <div><h3>Mis Padrinos</h3><p class="names" id="padrinos"></p></div>
+        <div><svg class="ico fam-ico" viewBox="0 0 100 100" data-ico="heartcrown"></svg><h3>Mis Padres</h3><p class="names" id="padres"></p></div>
+        <div><svg class="ico fam-ico" viewBox="0 0 100 100" data-ico="shieldswords"></svg><h3>Mis Padrinos</h3><p class="names" id="padrinos"></p></div>
       </div>
     </div>
   </section>
@@ -727,10 +738,11 @@ const CONFIG = {
     { t: "Vals", h: "", ico: "crown" },
     { t: "¡A bailar!", h: "", ico: "lute" },
   ],
-  regalo: { texto: "Tu presencia es lo más importante para mí; si deseas hacerme un presente, con mucho cariño recibiré tu sobre.", detalle: "Lluvia de sobres" },
+  regalo: { texto: "Tu presencia es lo más importante para mí; si deseas hacerme un presente, con mucho cariño recibiré tu sobre.", detalle: "Lluvia de sobres", notaImpresa: "Tu presencia es mi mejor regalo" },
   vestimenta: {
     codigo: "Preferentemente formal",
     nota: "Sugerimos atuendo formal y tonos claros del bosque, pero nada es obligatorio: ven como te sientas cómodo y todos los colores son bienvenidos.",
+    notaImpresa: "Tonos claros del bosque",
     colores: [["#b9c4a7", "SALVIA"], ["#a7bfb0", "EUCALIPTO"], ["#a3ad7c", "MUSGO CLARO"], ["#c6c19a", "OLIVO"], ["#dccfb2", "ARENA"]]
   },
   fotos: { portada: "", galeria: [], lugar: [] },   // rutas de imagen
@@ -751,6 +763,8 @@ const ICONS = {
 };
 const DIVIDER = "<path pathLength=\"1\" d=\"M8 15H98\"/><path pathLength=\"1\" d=\"M142 15H232\"/><path pathLength=\"1\" d=\"M106 15a7 7 0 1 0 14 0 7 7 0 1 0-14 0M120 15a7 7 0 1 0 14 0 7 7 0 1 0-14 0\"/><path pathLength=\"1\" d=\"M98 11v8M142 11v8M92 13v4M148 13v4\"/><path class=\"gem\" d=\"M120 9l4 6-4 6-4-6z\"/>";
 const SWORD = "<path pathLength=\"1\" d=\"M9 15a5 5 0 1 0 10 0 5 5 0 1 0-10 0\"/><path pathLength=\"1\" d=\"M19 12h22v6H19z\"/><path pathLength=\"1\" d=\"M23 12v6M27 12v6M31 12v6M35 12v6\"/><path pathLength=\"1\" d=\"M43 3v24M43 3c-2-2-5-1-5 2M43 27c-2 2-5 1-5-2M43 3c2-2 5-1 5 2M43 27c2 2 5 1 5-2\"/><path pathLength=\"1\" d=\"M45 12H212L230 15 212 18H45z\"/><path pathLength=\"1\" d=\"M48 15H204\"/><path class=\"gem\" d=\"M43 12l3 3-3 3-3-3z\"/>";
+ICONS.heartcrown = '<path d="M50 88C30 74 16 62 16 46c0-11 8-18 17-18 8 0 14 5 17 11 3-6 9-11 17-11 9 0 17 7 17 18 0 16-14 28-34 42z"/><path class="t" d="M50 80C34 69 23 59 23 47c0-8 5-13 11-13 7 0 12 4 16 11 4-7 9-11 16-11 6 0 11 5 11 13 0 12-11 22-27 33z"/><path d="M36 21 33 6l9 7 8-10 8 10 9-7-3 15z"/><path d="M36 21h28v4H36z"/><circle class="f" cx="33" cy="6" r="1.8"/><circle class="f" cx="50" cy="3" r="1.8"/><circle class="f" cx="67" cy="6" r="1.8"/><path class="f" d="M50 49l4 7-4 7-4-7z"/><path class="t" d="M41 56h-5M59 56h5"/>';
+ICONS.shieldswords = '<path d="M30 22h40v26c0 18-10 30-20 38-10-8-20-20-20-38z"/><path class="t" d="M35 27h30v21c0 15-8 25-15 32-7-7-15-17-15-32z"/><path class="f" d="M50 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M70 27l8-9M78 18l-1 5M78 18l-5 1"/><path d="M30 27l-8-9M22 18l1 5M22 18l5 1"/><path d="M38 64 24 80M26.7 66.4l10.6 9.2"/><path d="M62 64l14 16M73.3 66.4l-10.6 9.2"/><circle cx="21" cy="83.5" r="2.6"/><circle cx="79" cy="83.5" r="2.6"/>';
 ICONS.musicbox = '<path d="M14 54h76v36H14z"/><path d="M14 54l16-10h76L90 54"/><path d="M90 90l16-10V44"/><path d="M30 44l-6-34h76l6 34"/><path class="t" d="M33 40l-5-26h66l5 26"/><path class="f" d="M62 20a7 7 0 1 0 0 14 5 7 0 0 1 0-14z"/><path class="t" d="M52 27h-4M76 27h4M64 18v-3"/><path d="M38 50h46"/><path class="t" d="M40 47.5h42M44 46v3M50 46v3M56 46v3M62 46v3M68 46v3M74 46v3M80 46v3"/><path d="M40 84V70q12-12 24 0v14"/><path class="t" d="M44 84V72q8-8 16 0v12M52 62v-4M18 58h68M18 86h68"/><path class="t" d="M95 52v30"/><path d="M101 64.5h8"/><circle cx="101" cy="64.5" r="2"/><g transform="translate(109 64.5) matrix(.6 -.37 0 1 0 0)"><g class="crank"><path d="M0 0V-11"/><path d="M0 -11h4.5"/><circle cx="0" cy="0" r="1.6"/></g></g><path d="M18 90v4M86 90v4M102 82v4"/>';
 const MOON = '<path pathLength="1" d="M10 15H70"/><path pathLength="1" d="M170 15H230"/><circle pathLength="1" cx="80" cy="15" r="4"/><path class="lit" d="M80 11a4 4 0 0 1 0 8 2.4 4 0 0 0 0-8z"/><circle pathLength="1" cx="99" cy="15" r="5"/><path class="lit" d="M99 10a5 5 0 0 1 0 10z"/><circle pathLength="1" cx="120" cy="15" r="7"/><circle class="lit" cx="120" cy="15" r="4.2" style="opacity:.25"/><circle pathLength="1" cx="141" cy="15" r="5"/><path class="lit" d="M141 10a5 5 0 0 0 0 10z"/><circle pathLength="1" cx="160" cy="15" r="4"/><path class="lit" d="M160 11a4 4 0 0 0 0 8 2.4 4 0 0 1 0-8z"/><path class="gem" d="M2 15l3-3 3 3-3 3zM232 15l3-3 3 3-3 3z"/>';
 
@@ -1496,6 +1510,7 @@ function reveal() {
   const sheet = $('#printSheet'); let up = 1;
   const pageStyle = document.createElement('style'); document.head.appendChild(pageStyle);
   const ico = (k, sz) => `<svg class="pi ${sz || ''}" viewBox="0 0 100 100" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+  const famP = arr => arr.length ? `<div class="fp">${arr.map(full => { const w = full.trim().split(/\s+/), k = w.length > 2 ? w.length - 2 : w.length - 1; return `<p><em>${esc(w.slice(0, k).join(' '))}</em><span>${esc(w.slice(k).join(' '))}</span></p>`; }).join('<b>&amp;</b>')}</div>` : '<p class="tx"><i>Por confirmar</i></p>';
   const ev = (t, c, k) => `<div>${ico(k)}<h5>${t}</h5><p class="pl">${esc(c.lugar || 'Por confirmar')}</p><p class="ad">${esc(c.direccion || 'Atizapán de Zaragoza, Edo. Méx.')}</p><p class="hr">${esc(c.hora || 'Hora por confirmar')}</p></div>`;
   const frame = `<svg class="frm" viewBox="0 0 396 612" preserveAspectRatio="none" aria-hidden="true">
       <rect x="16" y="16" width="364" height="580" stroke-width="1.2"/><rect x="22" y="22" width="352" height="568" stroke-width=".5"/>
@@ -1523,13 +1538,13 @@ function reveal() {
       <div class="itg">${C.itinerario.map(i => `<div>${ico(i.ico, 'sm')}<b>${esc(i.t)}</b><span>${esc(i.h || 'Por confirmar')}</span></div>`).join('')}</div>
       <div class="rule"></div>
       <div class="cols">
-        <div>${ico('chest', 'sm')}<h5>REGALO</h5><p class="tx">${esc(C.regalo.detalle || 'Lluvia de sobres')}</p></div>
-        <div>${ico('gown', 'sm')}<h5>VESTIMENTA</h5><p class="tx">${esc(C.vestimenta.codigo)}${C.vestimenta.nota ? '<br><i>' + esc(C.vestimenta.nota) + '</i>' : ''}</p>${C.vestimenta.colores.length ? '<div class="sw">' + C.vestimenta.colores.map(([c]) => `<i style="background:${c}"></i>`).join('') + '</div>' : ''}</div>
+        <div>${ico('chest', 'sm')}<h5>REGALO</h5><p class="tx">${esc(C.regalo.detalle || 'Lluvia de sobres')}${C.regalo.notaImpresa ? '<br><i>' + esc(C.regalo.notaImpresa) + '</i>' : ''}</p></div>
+        <div>${ico('gown', 'sm')}<h5>VESTIMENTA</h5><p class="tx">${esc(C.vestimenta.codigo)}${(C.vestimenta.notaImpresa || C.vestimenta.nota) ? '<br><i>' + esc(C.vestimenta.notaImpresa || C.vestimenta.nota) + '</i>' : ''}</p>${C.vestimenta.colores.length ? '<div class="sw">' + C.vestimenta.colores.map(([c]) => `<i style="background:${c}"></i>`).join('') + '</div>' : ''}</div>
       </div>
       <div class="rule"></div>
       <div class="cols fam">
-        <div><h5>MIS PADRES</h5><p class="tx">${C.padres.length ? C.padres.map(esc).join('<br>') : '<i>Por confirmar</i>'}</p></div>
-        <div><h5>MIS PADRINOS</h5><p class="tx">${C.padrinos.length ? C.padrinos.map(esc).join('<br>') : '<i>Por confirmar</i>'}</p></div>
+        <div><div class="fh">${ico('heartcrown', 'xs')}<h5>MIS PADRES</h5>${ico('heartcrown', 'xs')}</div>${famP(C.padres)}</div>
+        <div><div class="fh">${ico('shieldswords', 'xs')}<h5>MIS PADRINOS</h5>${ico('shieldswords', 'xs')}</div>${famP(C.padrinos)}</div>
       </div></div>
       <div class="grp"><div class="end"><svg viewBox="0 0 100 100"><use href="#waxSeal"/></svg><div class="te">¡Te espero!</div></div>
       ${url ? `<p class="lk">INVITACIÓN DIGITAL · ${esc(url)}</p>` : ''}
