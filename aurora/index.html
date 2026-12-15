@@ -237,7 +237,15 @@ p{max-width:30em;margin:0 auto}
 .btn svg.fill{fill:currentColor;stroke:none}
 .alt{display:block;margin-top:12px;font-style:italic;font-size:.9em;text-decoration:underline;text-underline-offset:3px;color:var(--ink-soft)}
 
-.family{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.family{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px;position:relative}
+.family::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:linear-gradient(to bottom,transparent,var(--gold) 18%,var(--gold) 82%,transparent);opacity:.7}
+.family h3{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.family h3::before,.family h3::after{content:"";width:18px;height:1px;background:var(--gold)}
+.family .names{display:flex;flex-direction:column;align-items:center;margin-top:0;line-height:1}
+.fam-p{display:block}
+.fam-p .fam-n{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(25px,5.8vw,31px);line-height:1.08;letter-spacing:0;color:var(--ink)}
+.fam-p .fam-s{display:block;font-family:var(--caps);font-weight:600;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--sepia);margin-top:7px;padding-left:.28em}
+.family .fam-amp{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:24px;line-height:1;color:var(--gold);margin:14px 0 12px}
 
 /* fecha */
 .cal{max-width:300px;margin:16px auto 0}
@@ -463,7 +471,7 @@ body:not(.playing) .mini i{display:none}body:not(.playing) .mini svg{display:blo
 .ps .disc b{font-family:var(--caps);font-style:normal;font-weight:700;font-size:7.6px;letter-spacing:.14em;color:#7a2414;text-transform:uppercase}
 #printSheet.two{width:11in}
 
-@media (max-width:420px){.family{grid-template-columns:1fr;gap:18px}}
+@media (max-width:420px){.family{grid-template-columns:1fr;gap:0}.family::before{display:none}.family>div+div{position:relative;margin-top:24px;padding-top:28px}.family>div+div::before{content:"";position:absolute;top:0;left:50%;width:64px;height:1px;margin-left:-32px;background:var(--gold);opacity:.8}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -816,7 +824,8 @@ $$('main h2:not(.big)').forEach(h => { const t = h.textContent.trim(), i = /^[¿
   $('#heroYr').textContent = D.getFullYear();
   if (C.fechaConfirmada) { $('#heroTent').hidden = true; $('#calNote').textContent = fechaLarga(); $('#sheetDate').textContent = `${D.getDate()} · ${MESES[D.getMonth()]} · ${D.getFullYear()}`; }
   $('#quote').textContent = C.frase;
-  const names = (arr, el) => { el.innerHTML = arr.length ? arr.map(esc).join('<br>') : '<span class="muted">Por confirmar</span>'; };
+  const person = full => { const w = full.trim().split(/\s+/), k = w.length > 2 ? w.length - 2 : w.length - 1; return `<span class="fam-p"><span class="fam-n">${esc(w.slice(0, k).join(' '))}</span><span class="fam-s">${esc(w.slice(k).join(' '))}</span></span>`; };
+  const names = (arr, el) => { el.innerHTML = arr.length ? arr.map(person).join('<span class="fam-amp" aria-hidden="true">&amp;</span>') : '<span class="muted">Por confirmar</span>'; };
   names(C.padres, $('#padres')); names(C.padrinos, $('#padrinos'));
   for (const [k, p] of [['ceremonia', 'ce'], ['recepcion', 're']]) {
     const c = C[k];
