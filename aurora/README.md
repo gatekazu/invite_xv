@@ -1,6 +1,6 @@
 # Mis XV Años · Aurora Hukari
 
-Invitación digital para los XV años de **Aurora Hukari Peralta Mérida**.
+Invitación digital para los XV años de **Aurora Hukari Peralta Merida**.
 Noviembre de 2027 · Atizapán de Zaragoza, Estado de México.
 
 Es una sola página HTML, sin frameworks ni proceso de build: todo el CSS y el JavaScript viven dentro de `index.html`.
